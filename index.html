@@ -1,0 +1,88 @@
+
+String fullName;
+String residentialArea;
+int birthYear;
+int currentYear = 2026;
+int age;
+
+float weight;
+float height;
+float bmi;
+
+void setup() {
+  Serial.begin(115200);
+
+  Serial.println("================================");
+  Serial.println(" PERSONAL INFORMATION SYSTEM");
+  Serial.println("================================");
+
+  Serial.println("Enter your full name:");
+  while (Serial.available() == 0) {}
+  fullName = Serial.readStringUntil('\n');
+  fullName.trim();
+
+  Serial.println("Enter your residential area:");
+  while (Serial.available() == 0) {}
+  residentialArea = Serial.readStringUntil('\n');
+  residentialArea.trim();
+
+  Serial.println("Enter your year of birth:");
+  while (Serial.available() == 0) {}
+  birthYear = Serial.parseInt();
+  while (Serial.available()) Serial.read();
+
+  age = currentYear - birthYear;
+
+  Serial.println("Enter your weight in kilograms:");
+  while (Serial.available() == 0) {}
+  weight = Serial.parseFloat();
+  while (Serial.available()) Serial.read();
+
+  Serial.println("Enter your height in meters (e.g. 1.70):");
+  while (Serial.available() == 0) {}
+  height = Serial.parseFloat();
+  while (Serial.available()) Serial.read();
+
+  if (height > 0) {
+    bmi = weight / (height * height);
+  }
+
+  Serial.println();
+  Serial.println("================================");
+  Serial.println("       PERSONAL REPORT");
+  Serial.println("================================");
+
+  Serial.print("1. Full Name: ");
+  Serial.println(fullName);
+
+  Serial.print("2. Residential Area: ");
+  Serial.println(residentialArea);
+
+  Serial.print("3. Year of Birth: ");
+  Serial.println(birthYear);
+
+  Serial.print("4. Age: ");
+  Serial.print(age);
+  Serial.println(" years");
+
+  Serial.print("5. Weight: ");
+  Serial.print(weight);
+  Serial.println(" kg");
+
+  Serial.print("6. Height: ");
+  Serial.print(height);
+  Serial.println(" m");
+
+  if (height > 0) {
+    Serial.print("7. BMI: ");
+    Serial.println(bmi, 2);
+  } else {
+    Serial.println("7. BMI: Invalid height");
+  }
+
+  Serial.println("================================");
+  Serial.println("       END OF REPORT");
+}
+
+void loop() {
+}
